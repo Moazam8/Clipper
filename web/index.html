@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Clipper Studio</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true">✂</span> Clipper<span class="studio">Studio</span></div><span class="tag">PRIVATE WORKSPACE</span></header>
+<main>
+<section class="intro"><p class="eyebrow">VIDEO WORKBENCH</p><h1>Make the cut.</h1><p>Turn long footage into short, captioned videos. Your export is a ready-to-share MP4.</p></section>
+<div class="grid">
+<article class="panel viewer">
+<div class="panel-top"><h2>Preview</h2><span id="duration" class="chip">NO VIDEO</span></div>
+<div class="stage" id="stage"><video id="video" controls playsinline hidden></video><div id="empty"><div aria-hidden="true" class="play">▷</div><p>Your footage goes here</p><small>Load a video to preview it and choose your cut.</small></div></div>
+<div class="timeline" id="timeline" hidden><button id="markIn" type="button">Set start</button><button id="markOut" type="button">Set end</button><button id="playClip" type="button">▶ Play cut</button><span id="selection" class="chip">0.0 s</span></div>
+<div class="panel-top next"><h2>Suggested clips</h2><span class="hint">Select to preview</span></div>
+<div id="suggestions" class="suggestions"><p class="hint">Suggestions appear after your video is processed.</p></div>
+</article>
+<aside class="panel controls">
+<div class="panel-top"><h2>Clip settings</h2><span class="chip accent">MP4</span></div>
+<section class="group"><h3>01 <span>Source</span></h3>
+<label for="source" class="file-label">Choose a video</label>
+<input id="source" type="file" accept="video/*,.mkv,.mov,.avi,.ts,.flv">
+<span class="hint" id="filename">MP4, MOV, WebM and more · 512 MiB max</span>
+<label class="check"><input id="ai" type="checkbox"> Transcribe with local Whisper</label>
+<p class="hint quiet">Optional AI setup. Without it, suggestions use evenly spaced cuts.</p>
+<button id="upload" class="primary" type="button" disabled>Prepare video</button>
+</section>
+<section class="group"><h3>02 <span>Trim and frame</span></h3>
+<div class="times"><label>Start (s)<input type="number" id="start" min="0" value="0" step=".01" disabled></label><label>End (s)<input type="number" id="end" min="0" value="0" step=".01" disabled></label></div>
+<label class="field">Output format<select id="shape" disabled><option value="vertical">9:16 · Vertical</option><option value="square">1:1 · Square</option><option value="wide">16:9 · Landscape</option></select></label>
+<label class="field">Horizontal crop position<input id="focus" type="range" min="0" max="100" value="50" disabled></label>
+<label class="check"><input id="captions" type="checkbox" disabled> Burn in captions</label>
+</section>
+<section class="group last"><h3>03 <span>Export</span></h3>
+<button id="export" class="primary" type="button" disabled>Render MP4</button>
+<div class="downloads"><a id="download" class="btn" hidden>Download MP4</a><a id="srt" class="btn" hidden>Download SRT</a></div>
+<p id="status" role="status" aria-live="polite">Waiting for a video.</p>
+<button id="remove" class="subtle" type="button" hidden>Remove current video</button>
+</section>
+</aside>
+</div><footer>Clipper Studio · Footage stays on the computer running the app.</footer>
+</main>
+</body></html>
